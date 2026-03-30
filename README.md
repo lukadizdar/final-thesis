@@ -1,11 +1,11 @@
 # IoT Temperature & Humidity Monitor
 
-A full-stack IoT system that reads temperature and humidity from an SHT21 sensor using an STM32F429 Discovery board, sends data over Wi-Fi (via ESP32), stores it in MongoDB, and displays it on a web dashboard.
+A full-stack IoT system that reads temperature and humidity from an SHTC3 sensor using an STM32F429 Discovery board, sends data over Wi-Fi (via ESP32), stores it in MongoDB, and displays it on a web dashboard.
 
 ## Architecture
 
 ```
-STM32F429 + SHT21 sensor
+STM32F429 + SHTC3 sensor
         ↓ UART
       ESP32 (Wi-Fi)
         ↓ TCP
@@ -18,7 +18,7 @@ STM32F429 + SHT21 sensor
 
 - **Board:** STM32F429I-Discovery (ARM Cortex-M4, 180 MHz)
 - **Display:** 240×320 ILI9341 TFT with STMPE811 touchscreen
-- **Sensor:** SHT21 (I2C) — temperature & humidity
+- **Sensor:** SHTC3 (I2C) — temperature & humidity
 - **Wi-Fi:** ESP32 module via UART (AT commands)
 
 ## Firmware (`Zavrsni_F429/`)
@@ -32,7 +32,7 @@ Written in C using STM32 HAL and LVGL (v8) for the touchscreen GUI.
 4. Connects to the TCP server via ESP32
 
 **Sensor phase:**
-- Periodically reads SHT21 over I2C
+- Periodically reads SHTC3 over I2C
 - Sends `temperature!humidity` strings to the server
 - Displays live readings on the TFT screen
 
